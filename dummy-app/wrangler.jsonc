@@ -8,8 +8,7 @@
     {
       "binding": "DB",
       "database_name": "sprankel-dummy-db",
-      // Replace with the ID of the D1 database you create in the dashboard.
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "0f4eb17f-0cab-4612-83f8-1ee6d8db45d1"
     }
   ]
 }
