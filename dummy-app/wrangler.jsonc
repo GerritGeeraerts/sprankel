@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "sprankel-dummy-app",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sprankel-dummy-db",
+      // Replace with the ID of the D1 database you create in the dashboard.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}

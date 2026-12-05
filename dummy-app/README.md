@@ -1,15 +1,8 @@
 # Dummy app
 
-A tiny Node.js app (Node 22+, no dependencies) that saves and reads notes in a
-SQLite database, using Node's built-in `node:sqlite`. Separate from the website.
-
-```bash
-npm start   # http://localhost:3000
-npm test    # uses an in-memory database
-```
-
-The database is the file `data.db` (change it with `DB_FILE=...`); it is created
-on first start and not committed.
+A tiny Cloudflare Worker that saves and reads notes in a Cloudflare D1
+(SQLite) database. Separate from the website. Pushing to `main` deploys it
+(Cloudflare Workers Builds, root directory `dummy-app`).
 
 | Route | What it does |
 |---|---|
@@ -17,3 +10,22 @@ on first start and not committed.
 | `GET /notes` | All notes as JSON, newest first |
 | `POST /notes` | Save a note: JSON `{"text": "..."}` or a form field `text` |
 | `GET /health` | `{"status":"ok"}` |
+
+The `notes` table is created by the Worker itself on first use.
+
+## Files
+
+```
+src/app.js        routes + HTML (works with any store)
+src/worker.js     Cloudflare entry point, uses the D1 binding env.DB
+test/app.test.js  tests, using a local in-memory SQLite
+wrangler.jsonc    Worker name + D1 database (name must match the dashboard)
+```
+
+## Local
+
+```bash
+npm install
+npm test
+npm run dev    # http://localhost:8787 with a local D1 database
+```
