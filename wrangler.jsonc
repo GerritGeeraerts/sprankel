@@ -1,0 +1,16 @@
+{
+  // Cloudflare Worker config for the dummy app in dummy-app/.
+  // Cloudflare (Workers Builds) runs `npx wrangler deploy` in this folder on every push to main.
+  // "name" must match the Worker's name in the Cloudflare dashboard.
+  "name": "sprankel",
+  "main": "dummy-app/src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sprankel-dummy-db",
+      "database_id": "0f4eb17f-0cab-4612-83f8-1ee6d8db45d1"
+    }
+  ]
+}

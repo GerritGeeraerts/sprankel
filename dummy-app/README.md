@@ -2,7 +2,7 @@
 
 A tiny Cloudflare Worker that saves and reads notes in a Cloudflare D1
 (SQLite) database. Separate from the website. Pushing to `main` deploys it
-(Cloudflare Workers Builds, root directory `dummy-app`).
+(Cloudflare Workers Builds on the Worker `sprankel`, using `../wrangler.jsonc`).
 
 | Route | What it does |
 |---|---|
@@ -19,7 +19,7 @@ The `notes` table is created by the Worker itself on first use.
 src/app.js        routes + HTML (works with any store)
 src/worker.js     Cloudflare entry point, uses the D1 binding env.DB
 test/app.test.js  tests, using a local in-memory SQLite
-wrangler.jsonc    Worker name + D1 database (name must match the dashboard)
+../wrangler.jsonc Worker name + D1 database, at the repo root (name must match the dashboard)
 ```
 
 ## Local
